@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ali Geri Dönüşüm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { margin:0; padding:0; font-family:'Roboto', sans-serif; background: linear-gradient(135deg, #e0f7fa, #a7ffeb); }
+        header { background: #00796b; color: white; padding: 20px; text-align: center; font-size: 28px; font-weight: bold; box-shadow: 0 5px 10px rgba(0,0,0,0.2);}
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.2s;}
+        .card:hover { transform: translateY(-5px); }
+        h2 { color: #00796b; text-align:center; }
+        table { width:100%; border-collapse: collapse; margin-top:10px; }
+        th, td { padding: 12px; text-align:center; border-bottom:1px solid #ddd; }
+        .hint { font-style: italic; color:#004d40; margin-top:10px; text-align:center; font-size:18px; }
+        .badge { font-size:24px; margin:0 3px; }
+        .xp-bar { width: 100%; background:#ccc; border-radius:10px; height:20px; overflow:hidden; }
+        .xp-progress { height:20px; background:#4caf50; transition: width 0.5s; }
+    </style>
+</head>
+<body>
+    <header>♻️ Ali Geri Dönüşüm</header>
+    <div class="container">
+        <div class="card">
+            <h2>Liderlik Tablosu</h2>
+            <table>
+                <tr><th>#</th><th>Kullanıcı</th><th>XP</th><th>Seviye</th><th>Rozetler</th></tr>
+                {% for i, user in enumerate(users,1) %}
+                <tr>
+                    <td>{{ i }}</td>
+                    <td><a href="/profil/{{ user[0] }}"><strong>{{ user[0] }}</strong></a></td>
+                    <td>{{ user[1] }}</td>
+                    <td>{{ user[2] }}</td>
+                    <td>{{ user[4] if user[4] else 'Yok' }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Günlük İpucu</h2>
+            <div class="hint">
+                {% set sample_hint = ["Poşet yerine bez çanta kullan!", "Sebze kabuklarını kompost yap!", "Elektrikli cihazları fişten çek!"] %}
+                {{ sample_hint | random }}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
